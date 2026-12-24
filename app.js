@@ -30,7 +30,7 @@ if(modal)$$('[data-order]').forEach(a=>a.setAttribute('aria-haspopup','dialog'))
 document.addEventListener('click',e=>{const o=e.target.closest('[data-order]');if(o){e.preventDefault();return order(o.dataset.order&&o.dataset.order+'.',o.dataset)}if(e.target.closest('[data-open="menu"]'))open(menu)});
 
 /* обложка: свет один раз проходит по резьбе, дальше только по наведению */
-const ray=$('.ray');if(!calm)addEventListener('load',()=>setTimeout(()=>{const s=matchMedia('(max-width:1000px)').matches?'img/hml-780.webp':'img/hl-1440.webp',i=new Image;i.onload=()=>{ray.style.setProperty('--ray',`url(${s})`);ray.classList.add('go')};i.src=s;
+const ray=$('.ray');if(!calm)addEventListener('load',()=>setTimeout(()=>{const s=matchMedia('(max-width:1000px)').matches?'img/hml-780.webp':'img/hl-2160.webp',i=new Image;i.onload=()=>{ray.style.setProperty('--ray',`url(${s})`);ray.classList.add('go')};i.src=s;
   const again=()=>{if(ray.classList.contains('go')&&!ray.getAnimations({subtree:true}).some(a=>a.playState==='running')){ray.classList.remove('go');void ray.offsetWidth;ray.classList.add('go')}};$('.hero').addEventListener('pointerenter',()=>{if(mouse)again()})},700));
 
 /* камень и гравировка */
@@ -72,7 +72,7 @@ const setP=v=>{v=Math.max(0,Math.min(100,v));ps.style.setProperty('--p',v+'%');t
 const sweep=()=>{cancelAnimationFrame(raf);if(calm)return setP(56);const b=performance.now(),T=2100,f=t=>{const x=Math.min(1,(t-b)/T),e=x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;setP(56*e);if(x<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)};
 pr.addEventListener('input',()=>{cancelAnimationFrame(raf);setP(+pr.value)});
 $('.ph-n').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.p;$$('.ph-n button').forEach(x=>x.setAttribute('aria-pressed',x===b));cancelAnimationFrame(raf);
-  for(const[i,z]of[[pa,'a'],[pb,'b']]){i.srcset=`img/r-${k}-${z}-800.webp 800w, img/r-${k}-${z}-1400.webp 1400w`;i.src=`img/r-${k}-${z}-800.webp`}
+  for(const[i,z]of[[pa,'a'],[pb,'b']]){i.srcset=`img/r-${k}-${z}-900.webp 900w, img/r-${k}-${z}-1800.webp 1800w`;i.src=`img/r-${k}-${z}-900.webp`}
   await Promise.all([pa,pb].map(i=>i.decode?i.decode().catch(()=>{}):0));sweep()});
 see(ps,()=>{pb.complete&&pb.naturalWidth?sweep():pb.addEventListener('load',sweep,{once:true})},{threshold:.5});
 
